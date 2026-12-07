@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机器学习 / 深度学习 学习路线 · 科研向 22 周计划</title>
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg2:#0f131b;
+  --panel:#141a24;
+  --panel2:#1a2130;
+  --line:#232b3a;
+  --line2:#2f3a4d;
+  --text:#e8ecf4;
+  --muted:#94a1b8;
+  --dim:#6b7788;
+  --p1:#6ea8fe;
+  --p2:#4fd1c5;
+  --p3:#b78cff;
+  --p4:#ff9f7a;
+  --p5:#f5c451;
+  --ok:#65d29b;
+  --warn:#f0b46a;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+code,.mono{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em}
+code{background:#1e2634;color:#a8c7fa;padding:1px 6px;border-radius:5px}
+a{color:#8cb4ff;text-decoration:none;border-bottom:1px solid rgba(140,180,255,.25)}
+a:hover{border-bottom-color:#8cb4ff}
+
+/* ---------- header ---------- */
+header{padding:76px 0 44px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:38px;line-height:1.25;font-weight:650;letter-spacing:-.02em;margin-bottom:18px}
+h1 span{color:var(--p1)}
+.lede{font-size:16.5px;color:var(--muted);max-width:760px;margin-bottom:36px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.meta div{background:var(--panel);padding:16px 18px}
+.meta dt{font-size:11.5px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
+.meta dd{font-size:14.5px;font-weight:500}
+
+/* ---------- section ---------- */
+section{padding:60px 0 0}
+h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:13px;color:var(--dim);font-family:"JetBrains Mono",monospace;font-weight:400}
+.sub{color:var(--muted);margin-bottom:28px;font-size:14.5px;max-width:780px}
+h3{font-size:16.5px;font-weight:600;margin:32px 0 12px;color:#f2f5fa}
+p{margin-bottom:14px;color:#cdd6e4}
+.strong{color:#fff;font-weight:600}
+
+/* ---------- principles ---------- */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.rule h4{font-size:14.5px;font-weight:600;margin-bottom:8px;display:flex;gap:9px;align-items:center}
+.rule h4 i{width:5px;height:5px;background:var(--p1);border-radius:50%;flex:none}
+.rule p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:26px;margin-top:8px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p5))}
+.ph{position:relative;margin-bottom:16px}
+.ph::before{content:"";position:absolute;left:-25px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 4px var(--bg)}
+.ph-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:150px 1fr 96px;gap:18px;align-items:center}
+.ph-card .t{font-size:15px;font-weight:600}
+.ph-card .t em{display:block;font-style:normal;font-size:12px;color:var(--dim);font-weight:400;margin-top:3px;font-family:"JetBrains Mono",monospace}
+.ph-card .d{font-size:13.5px;color:var(--muted)}
+.ph-card .h{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--dim)}
+
+/* ---------- week table ---------- */
+table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:13.5px}
+th{text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;letter-spacing:.08em;padding:0 12px 10px;border-bottom:1px solid var(--line2)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#c6d0de}
+td:first-child{font-family:"JetBrains Mono",monospace;color:var(--dim);font-size:12.5px;white-space:nowrap}
+td b{color:#eef2f8;font-weight:600}
+tr:hover td{background:rgba(255,255,255,.018)}
+
+/* ---------- phase block ---------- */
+.phase{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:26px;background:var(--bg2)}
+.phase-head{padding:18px 24px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.phase-head h4{font-size:16px;font-weight:600;display:flex;align-items:center;gap:12px}
+.tag{font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;font-weight:500}
+.phase-body{padding:6px 24px 22px}
+.phase-body table{margin-top:10px}
+.phase-body th{padding-top:14px}
+.goal{background:rgba(110,168,254,.06);border-left:2px solid var(--p1);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#c3d2e8;margin:16px 0 4px}
+.goal b{color:#fff}
+.deliver{list-style:none;margin:8px 0 0}
+.deliver li{font-size:13.5px;color:#c6d0de;padding-left:20px;position:relative;margin-bottom:7px}
+.deliver li::before{content:"→";position:absolute;left:0;color:var(--p2);font-size:12px}
+.check{background:rgba(101,210,155,.055);border:1px solid rgba(101,210,155,.18);border-radius:10px;padding:14px 18px;margin-top:16px}
+.check h5{font-size:12px;letter-spacing:.08em;color:var(--ok);margin-bottom:8px;font-weight:500}
+.check ul{list-style:none}
+.check li{font-size:13.5px;color:#c6d0de;padding-left:18px;position:relative;margin-bottom:5px}
+.check li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-size:11px;top:2px}
+
+/* ---------- res table ---------- */
+.res td:nth-child(2){color:#dfe6f1}
+.res td:nth-child(3){font-size:12.5px;color:var(--muted)}
+.pill{font-size:11px;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.p0{background:rgba(255,159,122,.13);color:#ff9f7a}
+.p1x{background:rgba(110,168,254,.13);color:#8cb4ff}
+.p2x{background:rgba(148,161,184,.12);color:#94a1b8}
+
+/* ---------- pitfalls ---------- */
+.pit{display:grid;gap:10px}
+.pit div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px;display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
+.pit strong{color:#ffb4a0;font-size:13.5px;font-weight:600}
+.pit span{font-size:13.5px;color:var(--muted)}
+
+/* ---------- template box ---------- */
+.tpl{background:#10151f;border:1px solid var(--line2);border-radius:12px;padding:22px 24px;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.8px;line-height:2;color:#a9b8cc;overflow-x:auto}
+.tpl b{color:var(--p2);font-weight:500}
+
+footer{margin-top:70px;padding-top:28px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+@media(max-width:820px){
+  .meta{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr}
+  .ph-card{grid-template-columns:1fr;gap:6px}
+  .ph-card .h{text-align:left}
+  .pit div{grid-template-columns:1fr;gap:4px}
+  h1{font-size:28px}
+  .wrap{padding:0 18px 80px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .phase,.rule,.pit div,.meta div{background:#fff;border-color:#ddd}
+  h1 span{color:#2447a8}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Study Roadmap / Research Track</div>
+  <h1>从零到能读懂论文、复现实验：<br><span>机器学习与深度学习 22 周主线</span></h1>
+  <p class="lede">这份计划的前提假设是：你会 Python，数学有底子但生疏，每周能投入 20 小时以上，学完之后要往科研 / 读研方向走。因此它的重心不是"跑通几个 demo"，而是把三件事练成肌肉记忆——把公式推出来、把实验复现出来、把论文读透。</p>
+  <dl class="meta">
+    <div><dt>起点</dt><dd>Python 熟练 · 数学待复习</dd></div>
+    <div><dt>投入</dt><dd>20 h / 周 · 共约 440 h</dd></div>
+    <div><dt>周期</dt><dd>22 周（2026.12.08 – 2027.05.11）</dd></div>
+    <div><dt>终点</dt><dd>独立复现 1 篇顶会 + 技术报告</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2><span class="num">00</span>五条决定成败的原则</h2>
+  <p class="sub">先看这五条，比看后面的时间表更重要。绝大多数自学失败不是因为不够努力，而是因为违反了其中某一条。</p>
+  <div class="rules">
+    <div class="rule">
+      <h4><i></i>推导优先于调用</h4>
+      <p>每个模型必须能在白纸上从目标函数推到梯度更新。科研评审看的不是你会不会 <code>model.fit()</code>，而是你能不能判断作者的方法为什么有效、边界在哪。</p>
+    </div>
+    <div class="rule">
+      <h4><i></i>复现优先于阅读</h4>
+      <p>读十篇论文不如复现一篇。复现会强制你面对论文里没写的超参、数据清洗、随机性——这些恰恰是科研的真实工作量所在。</p>
+    </div>
+    <div class="rule">
+      <h4><i></i>输出倒逼输入</h4>
+      <p>每周固定产出一篇笔记 / 一份实验报告 / 一次组会式讲解。没有产出的学习会在两周内退化成"看视频的错觉"。</p>
+    </div>
+    <div class="rule">
+      <h4><i></i>先纵深后广度</h4>
+      <p>不要一开始就追大模型、追 SOTA。基础模型的推导能力是可迁移的，追热点得到的知识半衰期只有半年。</p>
+    </div>
+    <div class="rule">
+      <h4><i></i>一切都进版本库</h4>
+      <p>代码、笔记、实验配置、结果图表全部用 Git 管理，实验用 W&B 记录。半年后你会需要"当时那个提升 1.2% 的改动到底是什么"。</p>
+    </div>
+    <div class="rule">
+      <h4><i></i>数学不追求一次学完</h4>
+      <p>数学是"按需回补"的：先在模型里遇到卡点，再回头补那一块。系统刷完整本高数是效率最低的路径。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">01</span>路线总览</h2>
+  <p class="sub">五个阶段，每个阶段都有明确的"过门标准"。没过标准不要进入下一阶段——这是整份计划里最需要纪律的一条。</p>
+  <div class="tl">
+    <div class="ph" style="--pc:var(--p1)">
+      <div class="ph-card">
+        <div class="t">阶段一 · 数学与工具<em>W1–W3</em></div>
+        <div class="d">线代 / 概率 / 矩阵求导 / 凸优化入门；科研工作流（Git、Linux、服务器、W&amp;B）</div>
+        <div class="h">60 h</div>
+      </div>
+    </div>
+    <div class="ph" style="--pc:var(--p2)">
+      <div class="ph-card">
+        <div class="t">阶段二 · 经典机器学习<em>W4–W9</em></div>
+        <div class="d">监督 / 生成 / 判别三大范式；手写七个算法；端到端表格项目</div>
+        <div class="h">120 h</div>
+      </div>
+    </div>
+    <div class="ph" style="--pc:var(--p3)">
+      <div class="ph-card">
+        <div class="t">阶段三 · 深度学习基础<em>W10–W13</em></div>
+        <div class="d">反向传播手推；训练工程（初始化 / 归一化 / 优化器 / 调参）；CNN 与序列模型</div>
+        <div class="h">80 h</div>
+      </div>
+    </div>
+    <div class="ph" style="--pc:var(--p4)">
+      <div class="ph-card">
+        <div class="t">阶段四 · 现代架构<em>W14–W17</em></div>
+        <div class="d">Transformer 手写；预训练与微调范式；大模型训练与对齐；生成模型（扩散）</div>
+        <div class="h">80 h</div>
+      </div>
+    </div>
+    <div class="ph" style="--pc:var(--p5)">
+      <div class="ph-card">
+        <div class="t">阶段五 · 科研能力<em>W18–W22</em></div>
+        <div class="d">文献调研；顶会复现；实验设计；proposal 撰写；产出技术报告与开源仓库</div>
+        <div class="h">100 h</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>每周 20 小时怎么切</h3>
+  <p>固定节奏比"有空就学"重要得多。这个模板的关键设计是：<span class="strong">输入（看/读）与输出（写/推/跑）严格分开</span>，并且每周留 2 小时缓冲，用来消化掉队的内容。</p>
+  <div class="tpl">
+<b>周一 – 周五</b>  每天 2.0 h  →  10 h
+   · 1.0 h 看课 / 读书（不做笔记，只求推进）
+   · 1.0 h 写代码或推公式（必须动手）
+
+<b>周六</b>       5.0 h  →   5 h
+   · 项目 / 复现 / 实验（整块时间，只做这一件事）
+
+<b>周日</b>       5.0 h  →   5 h
+   · 2.0 h 本周复盘 + 产出笔记或报告
+   · 1.5 h 读一篇论文（从 W1 就开始，别等）
+   · 1.5 h 数学按需回补 / 缓冲
+
+<b>合计</b>                     20 h / 周
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:14px">如果某周只能完成 60%，<span class="strong">优先砍"看课"时间，保留"写代码 / 推公式 / 复盘"</span>。被动输入是最容易自我欺骗的部分。</p>
+</section>
+
+<section>
+  <h2><span class="num">02</span>阶段一 · 数学与工具（W1–W3）</h2>
+  <p class="sub">目标不是"学完数学"，而是达到"看到 ML 论文里的公式不慌，能自己在纸上推一遍"的水平。</p>
+
+  <div class="phase">
+    <div class="phase-head">
+      <h4><span class="tag" style="background:rgba(110,168,254,.14);color:var(--p1)">PHASE 01</span>数学底座 + 科研工作流</h4>
+      <span class="mono" style="color:var(--dim);font-size:12.5px">3 周 · 60 h</span>
+    </div>
+    <div class="phase-body">
+      <div class="goal"><b>阶段目标：</b>把线性代数的几何直觉、概率论的语言、矩阵求导的计算能力补齐；同时把后面 19 周要用的工具链全部搭好，避免中途被环境问题打断。</div>
+      <table>
+        <tr><th>周</th><th>主题</th><th>核心任务</th></tr>
+        <tr>
+          <td>W1</td>
+          <td><b>工具链 + 线性代数</b></td>
+          <td>Anaconda/uv 环境、Jupyter、Git 与 GitHub（分支 / PR / issue）、Linux 常用命令、SSH 连服务器、tmux、nvidia-smi、W&amp;B 注册。线代：向量空间、秩、特征值分解、SVD 的几何含义、范数、正定性。NumPy 向量化练习 30 题（禁用 for 循环）。</td>
+        </tr>
+        <tr>
+          <td>W2</td>
+          <td><b>概率与统计</b></td>
+          <td>常见分布及其共轭关系、期望 / 方差 / 协方差、条件概率与贝叶斯、MLE 与 MAP、大数定律与中心极限定理、假设检验、熵 / 交叉熵 / KL 散度 / JS 散度。每个概念配一个 NumPy 小实验（如采样验证 CLT）。</td>
+        </tr>
+        <tr>
+          <td>W3</td>
+          <td><b>微积分与矩阵求导</b></td>
+          <td>梯度 / 雅可比 / 海森、链式法则、拉格朗日乘子、凸集与凸函数、KKT 条件（会陈述即可）。矩阵求导：对着 Matrix Cookbook 手推 20 个常用结论，整理成速查表。</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:24px">本阶段交付物</h3>
+      <ul class="deliver">
+        <li>一个可用的实验环境：能一条命令建环境、能 SSH 上服务器跑通 GPU 上的 hello world</li>
+        <li>《ML 数学速查手册》：自己写的，包含 20 条矩阵求导 + 10 个分布的期望方差 + KL 散度公式，Markdown 或 LaTeX 均可</li>
+        <li>GitHub 上一个 `ml-notes` 仓库，从第一天开始提交</li>
+      </ul>
+
+      <div class="check">
+        <h5>过门自测（不过就不要进阶段二）</h5>
+        <ul>
+          <li>能不看资料解释：为什么 SVD 可以做降维，奇异值和特征值什么关系</li>
+          <li>能手推：多元高斯分布的对数似然，以及对均值 / 协方差的梯度</li>
+          <li>能说清：MLE 与 MAP 的差别在哪一项，为什么 L2 正则等价于高斯先验</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>阶段二 · 经典机器学习（W4–W9）</h2>
+  <p class="sub">这是最容易被跳过、也最容易在科研中反噬的一段。经典 ML 提供了几乎所有深度学习概念的"低维原型"：正则化、偏差方差、生成式 vs 判别式、对偶、EM——这些概念在大模型时代一个都没过时。</p>
+
+  <div class="phase">
+    <div class="phase-head">
+      <h4><span class="tag" style="background:rgba(79,209,197,.14);color:var(--p2)">PHASE 02</span>从线性模型到集成学习</h4>
+      <span class="mono" style="color:var(--dim);font-size:12.5px">6 周 · 120 h</span>
+    </div>
+    <div class="phase-body">
+      <div class="goal"><b>阶段目标：</b>吃透六大类模型的假设、损失、优化与失效场景，全部能手推 + 手写（NumPy，不用 sklearn 的 fit）。学期末能用一套完整流程独立完成表格数据任务并写实验报告。</div>
+      <table>
+        <tr><th>周</th><th>模型</th><th>必须掌握</th></tr>
+        <tr>
+          <td>W4</td>
+          <td><b>线性回归 / 正则化</b></td>
+          <td>最小二乘的几何解与概率解（高斯噪声假设）、岭回归的闭式解、Lasso 的稀疏性来源（几何视角 + 软阈值）、偏差-方差分解、交叉验证与学习曲线。<b>手写：</b>正规方程 + 梯度下降两版，对比收敛。</td>
+        </tr>
+        <tr>
+          <td>W5</td>
+          <td><b>逻辑回归 / GLM</b></td>
+          <td>从伯努利到 sigmoid、交叉熵的两种推导（MLE 与 KL）、牛顿法 / IRLS、softmax 与多分类、类别不平衡、ROC / AUC / PR 曲线的正确使用场景。<b>手写：</b>逻辑回归 + 牛顿法。</td>
+        </tr>
+        <tr>
+          <td>W6</td>
+          <td><b>生成式模型与 EM</b></td>
+          <td>朴素贝叶斯的条件独立假设、高斯判别分析、GMM 与 EM 的完整推导（E 步为什么是后验、下界怎么来的）。<b>手写：</b>GMM-EM，在二维数据上可视化收敛过程。</td>
+        </tr>
+        <tr>
+          <td>W7</td>
+          <td><b>SVM 与核方法</b></td>
+          <td>最大间隔的几何推导、拉格朗日对偶、KKT 与支持向量的含义、核技巧、hinge loss 视角、SMO 的思想（不要求实现）。<b>手写：</b>简化版 SMO 或对偶问题的数值求解。</td>
+        </tr>
+        <tr>
+          <td>W8</td>
+          <td><b>树模型与集成</b></td>
+          <td>CART 的划分准则与剪枝、Bagging 降方差的原理、随机森林的双重随机性、Boosting 的加法模型与前向分步、GBDT 的负梯度拟合、XGBoost 的二阶泰勒与正则项。<b>手写：</b>决策树 + 简化 GBDT。</td>
+        </tr>
+        <tr>
+          <td>W9</td>
+          <td><b>无监督 + 阶段项目</b></td>
+          <td>KMeans（及其 k-means++ 初始化）、层次聚类、DBSCAN、PCA 的两种推导（最大化方差 / 最小重构误差）、t-SNE 与 UMAP 的直觉与误用。<b>项目：</b>选一个 Kaggle 表格赛题，走完 EDA → 特征工程 → 模型选择 → 调参 → 误差分析 → 报告。</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:24px">本阶段交付物</h3>
+      <ul class="deliver">
+        <li>`classic-ml-from-scratch` 仓库：七个算法的 NumPy 实现，每个都有推导注释和与 sklearn 的结果对齐测试</li>
+        <li>一份 8–12 页的表格任务实验报告：包含数据洞察、消融、误差分析、失败案例</li>
+        <li>一篇《偏差-方差与正则化》的笔记，用自己的话讲清三者关系</li>
+      </ul>
+
+      <div class="check">
+        <h5>过门自测</h5>
+        <ul>
+          <li>白板上从零推出 SVM 的对偶形式，并解释为什么核技巧能避免显式映射</li>
+          <li>能说清 GBDT 与随机森林在偏差 / 方差上的本质差异，以及为什么 GBDT 用残差</li>
+          <li>给定一个召回率优先的业务场景，能说明为什么不能只看 AUC</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>阶段三 · 深度学习基础（W10–W13）</h2>
+  <p class="sub">这一段的核心只有一个：<span class="strong">彻底搞懂反向传播与训练动力学</span>。搞懂了，后面所有架构都只是"计算图的不同拓扑"；没搞懂，读任何论文都只能看个热闹。</p>
+
+  <div class="phase">
+    <div class="phase-head">
+      <h4><span class="tag" style="background:rgba(183,140,255,.14);color:var(--p3)">PHASE 03</span>神经网络与训练工程</h4>
+      <span class="mono" style="color:var(--dim);font-size:12.5px">4 周 · 80 h</span>
+    </div>
+    <div class="phase-body">
+      <div class="goal"><b>阶段目标：</b>能手推多层网络的反向传播、能用 NumPy 从零训练一个 MLP、能用 PyTorch 独立完成一个带消融实验的视觉项目，并解释每一个训练技巧解决的是什么问题。</div>
+      <table>
+        <tr><th>周</th><th>主题</th><th>核心任务</th></tr>
+        <tr>
+          <td>W10</td>
+          <td><b>神经网络与反向传播</b></td>
+          <td>MLP 结构、激活函数的选择与梯度性质、万能逼近定理的直观理解、计算图与自动微分。<b>关键练习：</b>手推标量 → 向量 → 矩阵三种粒度的 BP；用纯 NumPy 写两层网络训练 MNIST，达到 97%+。</td>
+        </tr>
+        <tr>
+          <td>W11</td>
+          <td><b>训练工程</b></td>
+          <td>初始化（Xavier / He 的方差推导）、优化器（SGD → Momentum → RMSProp → Adam → AdamW）、学习率调度（warmup + cosine）、BN / LN 的训练与推理差异、Dropout、梯度消失 / 爆炸、混合精度。<b>实验：</b>在固定模型上做 8 组单变量消融，记录每组对收敛速度的影响。</td>
+        </tr>
+        <tr>
+          <td>W12</td>
+          <td><b>卷积网络</b></td>
+          <td>卷积的参数量 / 感受野 / 输出尺寸计算、权值共享的归纳偏置、池化与 stride、经典架构演进（LeNet → AlexNet → VGG → ResNet → DenseNet）、残差的梯度高速公路解释、现代 CNN（ConvNeXt）。<b>项目：</b>CIFAR-10 上复现 ResNet-18 到 94%+，并做 3 组消融。</td>
+        </tr>
+        <tr>
+          <td>W13</td>
+          <td><b>序列模型</b></td>
+          <td>RNN 的 BPTT 与梯度消失的数学原因、LSTM 门控如何缓解、GRU、seq2seq 与早期 attention、word2vec 的两种训练方式。<b>项目：</b>字符级语言模型（莎士比亚数据集），对比 RNN / LSTM 的困惑度。</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:24px">本阶段交付物</h3>
+      <ul class="deliver">
+        <li>`numpy-nn`：纯 NumPy 的 MLP，含手写 BP、SGD、交叉熵，附推导文档</li>
+        <li>一份《训练技巧消融报告》：8 组实验、收敛曲线、结论</li>
+        <li>CIFAR-10 复现仓库：训练日志、W&amp;B 面板、消融表格</li>
+      </ul>
+
+      <div class="check">
+        <h5>过门自测</h5>
+        <ul>
+          <li>不看任何资料，在白板上写出两层网络的完整前向与反向公式（含矩阵维度）</li>
+          <li>解释：为什么 BN 在训练时用 batch 统计量、推理时用滑动平均；LN 为什么更适合序列</li>
+          <li>给一条"loss 不降"的曲线，能列出至少 6 个排查方向并按概率排序</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>阶段四 · 现代架构（W14–W17）</h2>
+  <p class="sub">到了这里，你已经具备"看懂任何架构"的基础。这一阶段把注意力全部押在 Transformer 上——它是当前几乎所有前沿工作的共同底座，也是科研选题密度最高的地方。</p>
+
+  <div class="phase">
+    <div class="phase-head">
+      <h4><span class="tag" style="background:rgba(255,159,122,.14);color:var(--p4)">PHASE 04</span>Transformer、预训练与生成模型</h4>
+      <span class="mono" style="color:var(--dim);font-size:12.5px">4 周 · 80 h</span>
+    </div>
+    <div class="phase-body">
+      <div class="goal"><b>阶段目标：</b>能从零实现一个可训练的 Transformer 和小型 GPT；能讲清预训练 / 微调 / 对齐三套范式；对扩散模型有第一性原理级别的理解（能推出 DDPM 的训练目标）。</div>
+      <table>
+        <tr><th>周</th><th>主题</th><th>核心任务</th></tr>
+        <tr>
+          <td>W14</td>
+          <td><b>Attention 与 Transformer</b></td>
+          <td>Scaled dot-product attention 的公式与缩放因子 1/√d 的作用、多头机制、位置编码（正弦 / 可学习 / RoPE）、残差与 Pre-LN vs Post-LN、FFN 的作用。<b>关键交付：</b>200 行内手写完整 Transformer，并在小语种翻译或字符级任务上训到收敛。</td>
+        </tr>
+        <tr>
+          <td>W15</td>
+          <td><b>预训练与微调范式</b></td>
+          <td>BERT 的 MLM / NSP 与双向性、GPT 的自回归、T5 的 text-to-text、BPE / SentencePiece 分词、HuggingFace 生态（datasets / transformers / trainer）、全参微调 vs LoRA / QLoRA。<b>项目：</b>用 LoRA 微调一个中文小模型做领域分类或指令跟随。</td>
+        </tr>
+        <tr>
+          <td>W16</td>
+          <td><b>大模型训练与对齐</b></td>
+          <td>Scaling law 与 Chinchilla 的最优配比、数据清洗与去重、分布式并行（DP / TP / PP 的概念层）、RLHF 三阶段与 PPO、DPO 的推导、评测体系与常见污染问题、推理期技术（CoT、self-consistency、test-time scaling）。<b>读：</b>GPT-3、Chinchilla、InstructGPT、LLaMA 2/3。</td>
+        </tr>
+        <tr>
+          <td>W17</td>
+          <td><b>生成模型：扩散</b></td>
+          <td>VAE 的 ELBO 与重参数化、GAN 的对抗目标与模式坍塌、DDPM 的前向加噪与反向去噪、简化的噪声预测目标推导、DDIM 采样、条件生成（classifier-free guidance）、Flow Matching 概览。<b>项目：</b>在 MNIST / CIFAR-10 上从零训一个 DDPM，出图对比。</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:24px">本阶段交付物</h3>
+      <ul class="deliver">
+        <li>`transformer-from-scratch`：完整实现 + 训练脚本 + 注意力可视化</li>
+        <li>一个 LoRA 微调实验：含数据构造、超参搜索、评测对比</li>
+        <li>一份《从 ELBO 到 DDPM》的推导笔记（这是最能体现数学功底的产出）</li>
+      </ul>
+
+      <div class="check">
+        <h5>过门自测</h5>
+        <ul>
+          <li>白板上写出 Multi-Head Attention 的完整计算过程，标注每一步的张量形状</li>
+          <li>解释 KV Cache 为什么能把自回归推理从 O(n²) 降到 O(n)（每步）</li>
+          <li>能从变分下界推到 DDPM 的简化损失，并说明为什么可以直接预测噪声</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>阶段五 · 科研能力（W18–W22）</h2>
+  <p class="sub">前 17 周你在"学"，这 5 周开始"做"。这一阶段的产出物——复现、报告、proposal——直接决定你能不能进组、能不能拿到导师的信任。</p>
+
+  <div class="phase">
+    <div class="phase-head">
+      <h4><span class="tag" style="background:rgba(245,196,81,.14);color:var(--p5)">PHASE 05</span>文献、复现与选题</h4>
+      <span class="mono" style="color:var(--dim);font-size:12.5px">5 周 · 100 h</span>
+    </div>
+    <div class="phase-body">
+      <div class="goal"><b>阶段目标：</b>在一个子方向内建立起"知道谁在做什么、卡在哪"的判断力，并交出一份让导师愿意继续聊的复现报告 + 研究提案。</div>
+      <table>
+        <tr><th>周</th><th>任务</th><th>做法</th></tr>
+        <tr>
+          <td>W18</td>
+          <td><b>确定方向 + 文献地图</b></td>
+          <td>从 LLM 推理 / 多模态 / 扩散生成 / 图学习 / AI4Science 中选一个。用 Zotero 建库，按"奠基 → 主线 → 最新"三层整理 30 篇。精读 5 篇奠基作，每篇写 1 页结构化笔记（问题 / 方法 / 假设 / 实验 / 局限）。</td>
+        </tr>
+        <tr>
+          <td>W19</td>
+          <td><b>精读 + 选定复现目标</b></td>
+          <td>精读 8–10 篇近两年顶会（NeurIPS / ICML / ICLR / CVPR / ACL）。选一篇"代码开源、单卡可跑、结论清晰"的论文作为复现目标，优先选有官方代码但复现难度适中的。</td>
+        </tr>
+        <tr>
+          <td>W20</td>
+          <td><b>复现</b></td>
+          <td>三遍走：① 跑通官方代码复现主结果（差距 &lt;2% 才算成功）② 关掉官方 trick 做消融，验证每个模块的贡献 ③ 换数据集 / 换骨干做泛化测试。全程 W&amp;B 记录，固定 3 个 seed 报告均值方差。</td>
+        </tr>
+        <tr>
+          <td>W21</td>
+          <td><b>找 idea + 写 proposal</b></td>
+          <td>从三个来源挖问题：论文的 Limitation 段、复现中观察到的反常现象、两个方法的可组合点。写出 2 页 proposal：问题定义 / 相关工作缺口 / 方法假设 / 实验设计 / 预期结论 / 失败预案。找师兄或导师过一遍。</td>
+        </tr>
+        <tr>
+          <td>W22</td>
+          <td><b>产出与复盘</b></td>
+          <td>把复现整理成 8 页技术报告（可投 workshop 或作为组内材料），仓库开源并写清 README / 环境 / 复现步骤。做一次 30 分钟组会式讲解。最后复盘 22 周，规划下一阶段。</td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top:24px">本阶段交付物</h3>
+      <ul class="deliver">
+        <li>30 篇的 Zotero 文献库 + 10 篇结构化精读笔记</li>
+        <li>一个可复现的顶会论文仓库（含 baseline 对齐、消融、泛化实验）</li>
+        <li>8 页技术报告 + 2 页 research proposal</li>
+        <li>一次完整的公开讲解（组会 / 学习小组 / 线上分享）</li>
+      </ul>
+
+      <div class="check">
+        <h5>结业标准</h5>
+        <ul>
+          <li>能画出所选子方向近三年的方法演进树，并指出三条尚未解决的开放问题</li>
+          <li>复现结果与论文差距在 2% 以内，且能解释剩余差距的来源</li>
+          <li>proposal 里的每个实验都能回答"如果结果是 A 说明什么，是 B 说明什么"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">07</span>里程碑自测表</h2>
+  <p class="sub">把它打印出来贴在桌上。每一项都是"能不能在白板前讲 10 分钟"级别的要求，不是"听说过"。</p>
+  <table>
+    <tr><th>节点</th><th>自测内容</th><th>通过标准</th></tr>
+    <tr><td>W3</td><td>数学底座</td><td>手推多元高斯 MLE；解释 SVD 与 PCA 的关系；20 条矩阵求导默写</td></tr>
+    <tr><td>W6</td><td>EM 算法</td><td>从 ELBO 推出 E 步与 M 步，并说明为什么每轮迭代下界单调上升</td></tr>
+    <tr><td>W9</td><td>经典 ML 全景</td><td>白板推 SVM 对偶；说清 GBDT / RF / 线性模型的偏差方差差异</td></tr>
+    <tr><td>W11</td><td>训练工程</td><td>给定 loss 曲线能定位问题；解释 Adam 与 AdamW 的差别及其后果</td></tr>
+    <tr><td>W13</td><td>深度学习核心</td><td>手写反向传播；解释 BN 训练/推理差异与残差的作用</td></tr>
+    <tr><td>W15</td><td>Transformer</td><td>200 行内手写可训练 Transformer；标注每步张量形状</td></tr>
+    <tr><td>W17</td><td>生成模型</td><td>从 ELBO 推到 DDPM 损失；说清 VAE / GAN / Diffusion 的取舍</td></tr>
+    <tr><td>W22</td><td>科研闭环</td><td>复现差距 &lt;2%；能讲清 20 篇论文的脉络与开放问题</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">08</span>资源库（按优先级，不要全看）</h2>
+  <p class="sub">自学最大的陷阱是资源囤积。每个格子只给 1–2 个主资源，其余标为"备选"。主资源没学完之前不要打开备选。</p>
+  <table class="res">
+    <tr><th style="width:96px">模块</th><th>主资源</th><th>用法</th><th style="width:64px">优先级</th></tr>
+    <tr><td>线代</td><td>MIT 18.06（Gilbert Strang）+ 3Blue1Brown 线代系列</td><td>3B1B 建直觉（4h 看完），18.06 挑前 12 讲精看</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>概率</td><td>Blitzstein《Introduction to Probability》(Stat 110)</td><td>只看前 8 章 + 熵与 KL 部分，配套习题选做</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>矩阵求导</td><td>Matrix Cookbook</td><td>当手册查，配合"手推 20 条"的练习</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>经典 ML</td><td>CS229 讲义（主）+ 周志华《机器学习》（辅）</td><td>CS229 讲义逐节推公式；西瓜书用来补中文表述与习题</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>经典 ML</td><td>ESL《统计学习基础》</td><td>选读：第 3、7、10、12 章，做理论深化用</td><td><span class="pill p2x">选读</span></td></tr>
+    <tr><td>深度学习</td><td>CS231n（视觉主线）+ 李宏毅 ML 课程（中文补强）</td><td>CS231n 作业 1–3 必做；李宏毅用于听不懂时换讲法</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>深度学习</td><td>《动手学深度学习》d2l.ai</td><td>当代码参考书，卡住时对照实现</td><td><span class="pill p1x">推荐</span></td></tr>
+    <tr><td>Transformer</td><td>The Annotated Transformer + Karpathy nanoGPT</td><td>先读注释版理解，再跟 nanoGPT 从零写一遍</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>大模型</td><td>HuggingFace NLP Course + 李沐论文精读系列</td><td>课程学工程，精读视频学"怎么读论文"</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>生成模型</td><td>Lilian Weng 博客（VAE / GAN / Diffusion 三篇）</td><td>推导最清晰的中等深度材料，逐段自己重推</td><td><span class="pill p1x">推荐</span></td></tr>
+    <tr><td>强化学习</td><td>Sutton &amp; Barto（选读前 6 章）</td><td>只为理解 RLHF 打底，不需要全本</td><td><span class="pill p2x">选读</span></td></tr>
+    <tr><td>论文跟踪</td><td>arXiv cs.LG / cs.CL、Papers with Code、OpenReview</td><td>每周固定 1 小时扫标题 + 摘要，只精读 1 篇</td><td><span class="pill p0">必学</span></td></tr>
+    <tr><td>实验管理</td><td>W&amp;B + Git + Zotero</td><td>从 W1 就开始用，不要等到"项目大了再说"</td><td><span class="pill p0">必学</span></td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--dim);margin-top:16px">说明：这里的资源清单刻意压得很窄。如果你发现自己在同时开三个课程，说明已经偏离计划了。</p>
+</section>
+
+<section>
+  <h2><span class="num">09</span>七个高频翻车点</h2>
+  <p class="sub">这些都是自学者反复踩的坑，提前知道能省下两三个月。</p>
+  <div class="pit">
+    <div><strong>收藏夹式学习</strong><span>存了 40 个课程链接，一个都没看完。解法：只允许同时存在一个"进行中"的课程，其它全部归档。</span></div>
+    <div><strong>只看不写代码</strong><span>视频看懂 ≠ 会写。每个模型必须有一次"关掉教程、从空文件开始"的实现经历，否则记忆留存不到两周。</span></div>
+    <div><strong>跳过数学直接调包</strong><span>短期进度很快，到读论文时全面崩塌。判断标准：能否解释 loss 里每一项的来历。</span></div>
+    <div><strong>过早追大模型</strong><span>没有 BP 和优化基础就去读 RLHF，只能记住名词。W1–W13 是地基，跳过它后期要花三倍时间补。</span></div>
+    <div><strong>不做实验记录</strong><span>两周后回看"上次那个改动提升了多少"，完全想不起来。所有实验必须进 W&amp;B，超参、seed、commit hash 一个不少。</span></div>
+    <div><strong>只跑一次就下结论</strong><span>深度学习随机性极大，单次结果可能是噪声。科研的基本纪律：3 个 seed、报告均值±方差、做显著性检验。</span></div>
+    <div><strong>闭门学习</strong><span>不输出、不讨论、不找人。解法：每周发一篇笔记（哪怕只有 300 字），每月找人讲一次，让外部反馈进来。</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">10</span>科研向的三条额外建议</h2>
+  <p class="sub">这是"科研"和"就业"两条路真正的分水岭，也是大多数自学计划里缺失的部分。</p>
+
+  <h3>一、把"读论文"当成一项独立技能来练</h3>
+  <p>三遍法要真的执行：第一遍只看标题、摘要、图、结论（5 分钟，判断是否值得读）；第二遍看方法与实验设置（30 分钟，能复述核心贡献）；第三遍逐行推公式、找漏洞（2 小时，能提出三个质疑）。第 18 周之前每周至少完成 1 次第一遍 + 每两周 1 次第二遍，不要等到"准备好了再读"。</p>
+
+  <h3>二、尽早接触真实的科研环境</h3>
+  <p>不要等 22 周结束才去找导师。第 12 周左右（已经能读懂论文、能跑实验）就可以开始联系：带着你的 GitHub 仓库、一份复现报告、一个具体的问题去邮件或当面聊，成功率远高于"老师我想学 AI"。如果能进组做 RA 或参与 reading group，后面的成长速度会是自学的好几倍。</p>
+
+  <h3>三、英文写作与表达要提前练</h3>
+  <p>科研的最终产出是论文，而论文是写作。从第 5 周开始，每周用英文写 200 词的实验小结（今天做了什么、观察到什么、下一步），不要翻译、直接写。到 W22 写技术报告时，你会感谢自己。</p>
+</section>
+
+<section>
+  <h2><span class="num">11</span>每周复盘模板</h2>
+  <p class="sub">周日那 2 小时就用这个模板，5 分钟填完，剩下时间用来补进度。</p>
+  <div class="tpl">
+<b>## W__ 复盘（日期）</b>
+
+<b>1. 本周实际投入</b>：__ h（计划 20 h，完成率 __%）
+
+<b>2. 产出了什么</b>（必须可验证：代码 commit / 笔记链接 / 实验记录）
+   ·
+   ·
+
+<b>3. 卡在哪里</b>（具体到某个公式 / 某个报错，不要写"感觉没学会"）
+   ·
+
+<b>4. 三个能讲清楚的新概念</b>
+   ·                        ·                        ·
+
+<b>5. 下周调整</b>（只写一条最重要的）
+   ·
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:16px">如果连续两周完成率低于 50%，不要"下周努力补上"，而是<span class="strong">砍计划</span>：把阶段周期从 22 周延长到 26 周。可持续的节奏远比冲刺重要。</p>
+</section>
+
+<footer>
+  <p>配套文件：<code>学习计划-周任务清单.md</code> —— 22 周逐周可勾选清单，建议每天打开。</p>
+  <p style="margin-top:6px">生成于 2026-12-07 · 起点：Python 熟练 / 数学待复习 · 目标：科研深造 · 投入：20 h/周</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# 虚拟环境（由 uv sync 重建，不进版本库）
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_autosave
+
+# 工具元数据
+.workbuddy/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 数据与模型（体积大，单独管理）
+*.csv
+*.xlsx
+*.h5
+*.pth
+*.pt
+*.ckpt
